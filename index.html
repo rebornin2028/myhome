@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>홍길동 | 취업 포트폴리오</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+  <style>
+    :root {
+      --kakao-yellow: #FEE500;
+      --kakao-yellow-light: #FFF8C2;
+      --kakao-brown: #3C1E1E;
+      --kakao-brown-soft: #5A3838;
+      --ryan-orange: #E59838;
+      --apeach-pink: #FFB6C1;
+      --muzi-yellow: #FFD400;
+      --tube-green: #6BCB77;
+      --neo-blue: #5C9CE6;
+      --bg-cream: #FFFDF5;
+      --card-bg: #FFFFFF;
+      --text-main: #222222;
+      --text-sub: #555555;
+      --border-soft: #F0E6C8;
+      --shadow-soft: 0 10px 25px rgba(60, 30, 30, 0.08);
+      --shadow-hover: 0 16px 35px rgba(60, 30, 30, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+      /* 카카오 프렌즈 테마 도트 & 발바닥 패턴 배경 */
+      background-image: 
+        radial-gradient(rgba(254, 229, 0, 0.35) 2px, transparent 2px),
+        radial-gradient(rgba(229, 152, 56, 0.18) 2px, #FFFDF5 2px);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+    }
+
+    /* 상단 네비게이션 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 253, 245, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--kakao-yellow);
+      padding: 14px 24px;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--kakao-brown);
+      text-decoration: none;
+    }
+
+    .logo-badge {
+      background: var(--kakao-yellow);
+      color: var(--kakao-brown);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      border: 2px solid var(--kakao-brown);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--kakao-brown);
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 6px 12px;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+    }
+
+    nav a:hover {
+      background: var(--kakao-yellow);
+    }
+
+    /* 공통 섹션 레이아웃 */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 72px 24px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: var(--kakao-yellow);
+      color: var(--kakao-brown);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--kakao-brown);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--kakao-brown);
+      margin-bottom: 10px;
+    }
+
+    .section-desc {
+      color: var(--text-sub);
+      font-size: 1.05rem;
+    }
+
+    /* 히어로 섹션 (카카오 프렌즈 스타일 일러스트 & 인트로) */
+    .hero {
+      padding-top: 64px;
+      padding-bottom: 64px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #FFF9D2 0%, #FFE885 100%);
+      border: 3px solid var(--kakao-brown);
+      border-radius: 32px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: 8px 8px 0px var(--kakao-brown);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-speech-bubble {
+      display: inline-block;
+      background: #FFFFFF;
+      color: var(--kakao-brown);
+      font-weight: 800;
+      padding: 8px 18px;
+      border-radius: 20px;
+      border: 2px solid var(--kakao-brown);
+      margin-bottom: 18px;
+      position: relative;
+      font-size: 0.95rem;
+    }
+
+    .hero-speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 24px;
+      border-width: 10px 10px 0;
+      border-style: solid;
+      border-color: var(--kakao-brown) transparent;
+      display: block;
+      width: 0;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: var(--kakao-brown);
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      background: #FFFFFF;
+      padding: 0 10px;
+      border-radius: 12px;
+      border: 2px solid var(--kakao-brown);
+      display: inline-block;
+    }
+
+    .hero-subtitle {
+      font-size: 1.12rem;
+      color: var(--kakao-brown-soft);
+      font-weight: 600;
+      margin-bottom: 28px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid var(--kakao-brown);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--kakao-brown);
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--kakao-brown);
+      color: var(--kakao-yellow);
+      padding: 14px 26px;
+      border-radius: 16px;
+      font-weight: 800;
+      text-decoration: none;
+      border: 2px solid var(--kakao-brown);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(60, 30, 30, 0.25);
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--kakao-brown);
+      padding: 14px 26px;
+      border-radius: 16px;
+      font-weight: 800;
+      text-decoration: none;
+      border: 2px solid var(--kakao-brown);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--kakao-yellow-light);
+      transform: translateY(-3px);
+    }
+
+    /* SVG 캐릭터 마스코트 박스 */
+    .mascot-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      border: 3px solid var(--kakao-brown);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: 5px 5px 0px var(--kakao-brown);
+      position: relative;
+    }
+
+    .mascot-caption {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--kakao-brown);
+      background: var(--kakao-yellow);
+      padding: 4px 12px;
+      border-radius: 12px;
+    }
+
+    /* 자기소개 & 역량 카드 */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .friends-card {
+      background: var(--card-bg);
+      border: 2.5px solid var(--kakao-brown);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 6px 6px 0px var(--kakao-yellow);
+      transition: transform 0.25s ease;
+    }
+
+    .friends-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-character-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed var(--border-soft);
+    }
+
+    .char-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid var(--kakao-brown);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-character-header h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--kakao-brown);
+    }
+
+    .card-character-header span {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .info-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.96rem;
+    }
+
+    .info-label {
+      font-weight: 800;
+      color: var(--kakao-brown);
+      min-width: 90px;
+    }
+
+    .info-value {
+      color: var(--text-main);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .placeholder-highlight {
+      background: #FFF3BF;
+      color: #B25900;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border: 1px dashed #E59838;
+    }
+
+    /* 기술 스택 태그 */
+    .skill-group {
+      margin-bottom: 18px;
+    }
+
+    .skill-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-group-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--kakao-brown-soft);
+      margin-bottom: 8px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      background: var(--bg-cream);
+      border: 1.5px solid var(--kakao-brown);
+      color: var(--kakao-brown);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 5px 12px;
+      border-radius: 10px;
+    }
+
+    .skill-tag.highlight {
+      background: var(--kakao-yellow);
+    }
+
+    /* 프로젝트 필터 버튼 */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .filter-btn {
+      background: #FFFFFF;
+      border: 2px solid var(--kakao-brown);
+      color: var(--kakao-brown);
+      font-weight: 800;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--kakao-yellow);
+      box-shadow: 3px 3px 0px var(--kakao-brown);
+    }
+
+    /* 대학 프로젝트 그리드 */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .project-card {
+      background: #FFFFFF;
+      border: 2.5px solid var(--kakao-brown);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 8px 8px 0px var(--kakao-brown);
+    }
+
+    .project-banner {
+      padding: 22px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--kakao-brown);
+    }
+
+    .banner-ryan { background: #FFE2B3; }
+    .banner-apeach { background: #FFD6E0; }
+    .banner-muzi { background: #FFF2A6; }
+    .banner-tube { background: #D3F5D8; }
+
+    .project-category-badge {
+      background: #FFFFFF;
+      border: 1.5px solid var(--kakao-brown);
+      color: var(--kakao-brown);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .project-period {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--kakao-brown);
+    }
+
+    .project-body {
+      padding: 26px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--kakao-brown);
+      margin-bottom: 10px;
+    }
+
+    .project-summary {
+      color: var(--text-sub);
+      font-size: 0.96rem;
+      margin-bottom: 16px;
+    }
+
+    .project-details {
+      background: var(--bg-cream);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      border: 1px solid var(--border-soft);
+    }
+
+    .project-details p {
+      margin-bottom: 6px;
+    }
+
+    .project-details p:last-child {
+      margin-bottom: 0;
+    }
+
+    .project-techs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      margin-bottom: 18px;
+    }
+
+    .tech-chip {
+      background: #F4F1EA;
+      color: var(--kakao-brown);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 10px;
+      border-top: 1.5px dashed var(--border-soft);
+      padding-top: 14px;
+    }
+
+    .project-link-btn {
+      flex: 1;
+      text-align: center;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-decoration: none;
+      border: 1.5px solid var(--kakao-brown);
+      color: var(--kakao-brown);
+      background: #FFFFFF;
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+
+    .project-link-btn.primary {
+      background: var(--kakao-yellow);
+    }
+
+    .project-link-btn:hover {
+      background: var(--kakao-yellow-light);
+    }
+
+    /* 수상 & 자격증 타임라인 */
+    .timeline-box {
+      background: #FFFFFF;
+      border: 2.5px solid var(--kakao-brown);
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: 6px 6px 0px var(--kakao-yellow);
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 20px;
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+      border-bottom: 1.5px dashed var(--border-soft);
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .timeline-date {
+      min-width: 120px;
+      font-weight: 800;
+      color: var(--kakao-brown);
+      background: var(--kakao-yellow-light);
+      padding: 6px 12px;
+      border-radius: 12px;
+      text-align: center;
+      height: fit-content;
+      border: 1.5px solid var(--kakao-brown);
+      font-size: 0.88rem;
+    }
+
+    .timeline-content h4 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--kakao-brown);
+      margin-bottom: 4px;
+    }
+
+    .timeline-content p {
+      color: var(--text-sub);
+      font-size: 0.94rem;
+    }
+
+    /* 연락처 섹션 */
+    .contact-card {
+      background: var(--kakao-yellow);
+      border: 3px solid var(--kakao-brown);
+      border-radius: 32px;
+      padding: 48px 32px;
+      text-align: center;
+      box-shadow: 8px 8px 0px var(--kakao-brown);
+    }
+
+    .contact-card h2 {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--kakao-brown);
+      margin-bottom: 12px;
+    }
+
+    .contact-card p {
+      font-size: 1.05rem;
+      color: var(--kakao-brown-soft);
+      font-weight: 600;
+      margin-bottom: 28px;
+    }
+
+    .contact-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .contact-item {
+      background: #FFFFFF;
+      border: 2px solid var(--kakao-brown);
+      border-radius: 18px;
+      padding: 14px 22px;
+      font-weight: 800;
+      color: var(--kakao-brown);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.2s;
+    }
+
+    .contact-item:hover {
+      transform: translateY(-3px);
+      background: var(--bg-cream);
+    }
+
+    /* 모달 팝업 (프로젝트 상세보기) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(60, 30, 30, 0.55);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border: 3px solid var(--kakao-brown);
+      border-radius: 28px;
+      max-width: 640px;
+      width: 100%;
+      padding: 32px;
+      box-shadow: 10px 10px 0px var(--kakao-yellow);
+      position: relative;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: var(--kakao-yellow);
+      border: 2px solid var(--kakao-brown);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-weight: 900;
+      cursor: pointer;
+      color: var(--kakao-brown);
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      color: var(--kakao-brown-soft);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* 반응형 대응 */
+    @media (max-width: 860px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 32px 24px;
+        text-align: center;
+      }
+      .hero-meta, .hero-buttons {
+        justify-content: center;
+      }
+      .about-grid, .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      nav ul {
+        gap: 10px;
+      }
+      nav a {
+        font-size: 0.88rem;
+        padding: 5px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 네비게이션 -->
+  <header>
+    <div class="nav-container">
+      <a href="#top" class="logo">
+        <span class="logo-badge">FRIENDS PORTFOLIO</span>
+        <span>홍길동</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#about">소개 & 역량</a></li>
+          <li><a href="#projects">대학 프로젝트</a></li>
+          <li><a href="#experience">수상 & 활동</a></li>
+          <li><a href="#contact">연락처</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 히어로 섹션 -->
+  <section id="top" class="hero">
+    <div class="hero-card">
+      <div>
+        <div class="hero-speech-bubble">안녕! 함께 성장하고 싶은 신입 개발자 홍길동이야 🐾</div>
+        <h1>사용자 중심의 가치를 만드는<br><span>홍길동</span>의 포트폴리오</h1>
+        <p class="hero-subtitle">
+          대학 시절 다양한 팀 프로젝트와 문제 해결 경험을 통해 탄탄한 기본기를 다졌습니다.<br>
+          <span class="placeholder-highlight">[희망 직무: 예) 백엔드 개발자 / 프론트엔드 개발자 / 서비스 기획자]</span> 포지션으로 팀에 든든한 힘이 되겠습니다.
+        </p>
+        <div class="hero-meta">
+          <span class="meta-pill">🎓 <span class="placeholder-highlight">[OO대학교 컴퓨터공학과]</span></span>
+          <span class="meta-pill">📍 <span class="placeholder-highlight">[거주지: 예) 서울특별시 / 대전광역시]</span></span>
+          <span class="meta-pill">💼 신입 지원자</span>
+        </div>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn-primary">📁 대학 프로젝트 보러가기</a>
+          <a href="#contact" class="btn-secondary">💌 채용 담당자 연락하기</a>
+        </div>
+      </div>
+
+      <!-- 카카오 프렌즈 모티브 귀여운 마스코트 일러스트 (라이언 & 춘식이 감성 SVG) -->
+      <div class="mascot-stage">
+        <svg width="210" height="210" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" aria-label="라이언 감성 마스코트 일러스트">
+          <!-- 배경 원 -->
+          <circle cx="110" cy="110" r="98" fill="#FFF8C2" stroke="#3C1E1E" stroke-width="4"/>
+          <!-- 왼쪽 귀 -->
+          <circle cx="58" cy="58" r="22" fill="#E59838" stroke="#3C1E1E" stroke-width="4"/>
+          <circle cx="58" cy="58" r="10" fill="#C47820"/>
+          <!-- 오른쪽 귀 -->
+          <circle cx="162" cy="58" r="22" fill="#E59838" stroke="#3C1E1E" stroke-width="4"/>
+          <circle cx="162" cy="58" r="10" fill="#C47820"/>
+          <!-- 얼굴 -->
+          <circle cx="110" cy="115" r="68" fill="#E59838" stroke="#3C1E1E" stroke-width="4"/>
+          <!-- 일자 눈썹 (라이언 트레이드마크) -->
+          <rect x="72" y="90" width="24" height="6" rx="3" fill="#3C1E1E"/>
+          <rect x="124" y="90" width="24" height="6" rx="3" fill="#3C1E1E"/>
+          <!-- 눈 -->
+          <circle cx="84" cy="108" r="5.5" fill="#3C1E1E"/>
+          <circle cx="136" cy="108" r="5.5" fill="#3C1E1E"/>
+          <!-- 코 주변 흰색 입체 부분 -->
+          <circle cx="101" cy="130" r="12" fill="#FFFFFF" stroke="#3C1E1E" stroke-width="3"/>
+          <circle cx="119" cy="130" r="12" fill="#FFFFFF" stroke="#3C1E1E" stroke-width="3"/>
+          <rect x="100" y="120" width="20" height="14" fill="#FFFFFF"/>
+          <!-- 코 -->
+          <ellipse cx="110" cy="123" rx="7" ry="5" fill="#3C1E1E"/>
+          <!-- 볼터치 -->
+          <ellipse cx="66" cy="124" rx="9" ry="5" fill="#FF9AA2" opacity="0.75"/>
+          <ellipse cx="154" cy="124" rx="9" ry="5" fill="#FF9AA2" opacity="0.75"/>
+          <!-- 노트북 소품 -->
+          <rect x="65" y="158" width="90" height="44" rx="8" fill="#FEE500" stroke="#3C1E1E" stroke-width="3.5"/>
+          <circle cx="110" cy="180" r="7" fill="#3C1E1E"/>
+        </svg>
+        <div class="mascot-caption">열정 가득한 문제 해결사, 홍길동!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 자기소개 & 보유 역량 섹션 -->
+  <section id="about">
+    <div class="section-header">
+      <span class="section-tag">ABOUT & SKILLS</span>
+      <h2 class="section-title">기본 정보 및 핵심 역량</h2>
+      <p class="section-desc">대괄호([ ])로 표시된 부분은 본인의 실제 정보로 수정하여 완성해 주세요.</p>
+    </div>
+
+    <div class="about-grid">
+      <!-- 왼쪽 카드: 프로필 정보 (어피치 포인트) -->
+      <div class="friends-card">
+        <div class="card-character-header">
+          <div class="char-avatar" style="background: #FFD6E0;">
+            <!-- 어피치 모티브 미니 SVG -->
+            <svg width="34" height="34" viewBox="0 0 40 40">
+              <path d="M20 6 C11 6, 6 15, 6 24 C6 32, 13 36, 20 36 C27 36, 34 32, 34 24 C34 15, 29 6, 20 6 Z" fill="#FFB6C1" stroke="#3C1E1E" stroke-width="2.2"/>
+              <circle cx="15" cy="21" r="2" fill="#3C1E1E"/>
+              <circle cx="25" cy="21" r="2" fill="#3C1E1E"/>
+              <path d="M17 26 Q20 30 23 26" fill="none" stroke="#3C1E1E" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h3>프로필 요약</h3>
+            <span>성실함과 소통 능력을 갖춘 준비된 인재</span>
+          </div>
+        </div>
+        <ul class="info-list">
+          <li>
+            <span class="info-label">이름</span>
+            <span class="info-value"><strong>홍길동</strong></span>
+          </li>
+          <li>
+            <span class="info-label">생년월일</span>
+            <span class="info-value"><span class="placeholder-highlight">[2001.01.01]</span></span>
+          </li>
+          <li>
+            <span class="info-label">학력</span>
+            <span class="info-value"><span class="placeholder-highlight">[OO대학교 OO학과 졸업 / 졸업예정 (학점 4.1/4.5)]</span></span>
+          </li>
+          <li>
+            <span class="info-label">희망 직무</span>
+            <span class="info-value"><span class="placeholder-highlight">[웹/앱 개발자 또는 희망 직무 입력]</span></span>
+          </li>
+          <li>
+            <span class="info-label">핵심 강점</span>
+            <span class="info-value">끝까지 파고드는 집요함, 원활한 팀 커뮤니케이션</span>
+          </li>
+          <li>
+            <span class="info-label">한 줄 소개</span>
+            <span class="info-value"><span class="placeholder-highlight">[본인을 가장 잘 표현하는 한 문장을 적어주세요]</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 오른쪽 카드: 기술 스택 (무지 & 콘 포인트) -->
+      <div class="friends-card">
+        <div class="card-character-header">
+          <div class="char-avatar" style="background: #FFF2A6;">
+            <!-- 무지 모티브 미니 SVG -->
+            <svg width="34" height="34" viewBox="0 0 40 40">
+              <rect x="12" y="4" width="6" height="14" rx="3" fill="#FFD400" stroke="#3C1E1E" stroke-width="2"/>
+              <rect x="22" y="4" width="6" height="14" rx="3" fill="#FFD400" stroke="#3C1E1E" stroke-width="2"/>
+              <circle cx="20" cy="24" r="12" fill="#FFD400" stroke="#3C1E1E" stroke-width="2.2"/>
+              <circle cx="16" cy="22" r="1.8" fill="#3C1E1E"/>
+              <circle cx="24" cy="22" r="1.8" fill="#3C1E1E"/>
+              <path d="M17 27 Q20 29 23 27" fill="none" stroke="#3C1E1E" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h3>기술 스택 & 툴</h3>
+            <span>프로젝트에 실제로 적용해 본 기술들입니다</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">💻 주력 언어 및 프레임워크</div>
+          <div class="skill-tags">
+            <span class="skill-tag highlight"><span class="placeholder-highlight">[Java / Spring Boot]</span></span>
+            <span class="skill-tag highlight"><span class="placeholder-highlight">[Python / FastAPI]</span></span>
+            <span class="skill-tag"><span class="placeholder-highlight">[JavaScript / TypeScript]</span></span>
+            <span class="skill-tag"><span class="placeholder-highlight">[React / Next.js]</span></span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">🗄️ 데이터베이스 & 인프라</div>
+          <div class="skill-tags">
+            <span class="skill-tag"><span class="placeholder-highlight">[MySQL / PostgreSQL]</span></span>
+            <span class="skill-tag"><span class="placeholder-highlight">[Firebase / Supabase]</span></span>
+            <span class="skill-tag"><span class="placeholder-highlight">[Docker / AWS EC2]</span></span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">🤝 협업 및 디자인 도구</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Git / GitHub</span>
+            <span class="skill-tag">Notion</span>
+            <span class="skill-tag">Figma</span>
+            <span class="skill-tag"><span class="placeholder-highlight">[Jira / Slack]</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 대학 프로젝트 쇼케이스 섹션 -->
+  <section id="projects">
+    <div class="section-header">
+      <span class="section-tag">UNIVERSITY PROJECTS</span>
+      <h2 class="section-title">대학 주요 프로젝트</h2>
+      <p class="section-desc">수업, 캡스톤 디자인, 동아리, 해커톤에서 수행한 대표 프로젝트 예시입니다.</p>
+    </div>
+
+    <!-- 카테고리 필터 -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">전체 보기 (4)</button>
+      <button class="filter-btn" data-filter="capstone">캡스톤 디자인</button>
+      <button class="filter-btn" data-filter="web">웹/앱 서비스</button>
+      <button class="filter-btn" data-filter="ai">AI / 데이터</button>
+    </div>
+
+    <div class="projects-grid">
+      <!-- 프로젝트 1 -->
+      <article class="project-card" data-category="capstone ai">
+        <div class="project-banner banner-ryan">
+          <span class="project-category-badge">🦁 캡스톤 디자인 · AI</span>
+          <span class="project-period"><span class="placeholder-highlight">[2026.03 ~ 2026.06]</span></span>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title"><span class="placeholder-highlight">[캠퍼스 스마트 셔틀버스 혼잡도 예측 및 알림 서비스]</span></h3>
+          <p class="project-summary">
+            등교 시간대 교내 셔틀버스 대기 줄 문제를 해결하기 위해 실시간 탑승 인원 분석 및 도착 예측 웹앱을 개발했습니다.
+          </p>
+          <div class="project-details">
+            <p><strong>• 담당 역할:</strong> <span class="placeholder-highlight">[팀장 / 백엔드 API 설계 및 AI 예측 모델 연동]</span></p>
+            <p><strong>• 주요 성과:</strong> <span class="placeholder-highlight">[교내 캡스톤 경진대회 우수상 수상, 시범 운영 기간 학생 350명 이용]</span></p>
+          </div>
+          <div class="project-techs">
+            <span class="tech-chip">Python</span>
+            <span class="tech-chip">FastAPI</span>
+            <span class="tech-chip">React</span>
+            <span class="tech-chip">MySQL</span>
+            <span class="tech-chip">Kakao Map API</span>
+          </div>
+          <div class="project-links">
+            <button class="project-link-btn primary" onclick="openModal('proj1')">🔍 상세 내용 보기</button>
+            <a href="#" class="project-link-btn"><span class="placeholder-highlight">[GitHub 링크]</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 프로젝트 2 -->
+      <article class="project-card" data-category="web">
+        <div class="project-banner banner-apeach">
+          <span class="project-category-badge">🍑 교내 해커톤 · 웹 서비스</span>
+          <span class="project-period"><span class="placeholder-highlight">[2025.11]</span></span>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title"><span class="placeholder-highlight">[대학생 팀플 일정 조율 & 역할 분담 매니저]</span></h3>
+          <p class="project-summary">
+            조별 과제 시 회의 시간 조율과 무임승차 방지를 위한 기여도 시각화 대시보드 웹 애플리케이션입니다.
+          </p>
+          <div class="project-details">
+            <p><strong>• 담당 역할:</strong> <span class="placeholder-highlight">[프론트엔드 UI/UX 구현 및 실시간 캘린더 드래그 기능 개발]</span></p>
+            <p><strong>• 주요 성과:</strong> <span class="placeholder-highlight">[무박 2일 해커톤 대상 수상, 회의 시간 산출 소요 시간 70% 단축]</span></p>
+          </div>
+          <div class="project-techs">
+            <span class="tech-chip">TypeScript</span>
+            <span class="tech-chip">Next.js</span>
+            <span class="tech-chip">Tailwind CSS</span>
+            <span class="tech-chip">Supabase</span>
+          </div>
+          <div class="project-links">
+            <button class="project-link-btn primary" onclick="openModal('proj2')">🔍 상세 내용 보기</button>
+            <a href="#" class="project-link-btn"><span class="placeholder-highlight">[GitHub 링크]</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 프로젝트 3 -->
+      <article class="project-card" data-category="web">
+        <div class="project-banner banner-muzi">
+          <span class="project-category-badge">🐰 전공 심화 · 풀스택</span>
+          <span class="project-period"><span class="placeholder-highlight">[2025.09 ~ 2025.12]</span></span>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title"><span class="placeholder-highlight">[자취생을 위한 식재료 유통기한 관리 및 레시피 추천 앱]</span></h3>
+          <p class="project-summary">
+            영수증 OCR 인식으로 냉장고 속 식재료를 자동 등록하고, 임박한 재료로 만들 수 있는 자취 요리 레시피를 추천합니다.
+          </p>
+          <div class="project-details">
+            <p><strong>• 담당 역할:</strong> <span class="placeholder-highlight">[Spring Boot 서버 구축, 영수증 OCR 파싱 로직 구현]</span></p>
+            <p><strong>• 주요 성과:</strong> <span class="placeholder-highlight">[소프트웨어공학 전공 프로젝트 A+ 달성, 응답 속도 40% 개선]</span></p>
+          </div>
+          <div class="project-techs">
+            <span class="tech-chip">Java</span>
+            <span class="tech-chip">Spring Boot</span>
+            <span class="tech-chip">Flutter</span>
+            <span class="tech-chip">Docker</span>
+          </div>
+          <div class="project-links">
+            <button class="project-link-btn primary" onclick="openModal('proj3')">🔍 상세 내용 보기</button>
+            <a href="#" class="project-link-btn"><span class="placeholder-highlight">[GitHub 링크]</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 프로젝트 4 -->
+      <article class="project-card" data-category="ai">
+        <div class="project-banner banner-tube">
+          <span class="project-category-badge">🦆 동아리 프로젝트 · AI</span>
+          <span class="project-period"><span class="placeholder-highlight">[2025.03 ~ 2025.06]</span></span>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title"><span class="placeholder-highlight">[강의 녹음 및 PDF 기반 맞춤형 시험 족보 생성 AI 챗봇]</span></h3>
+          <p class="project-summary">
+            전공 강의 PDF 자료와 필기 내용을 RAG(검색 증강 생성) 기술로 학습해 예상 문제와 요약 노트를 만들어 주는 학습 도우미입니다.
+          </p>
+          <div class="project-details">
+            <p><strong>• 담당 역할:</strong> <span class="placeholder-highlight">[문서 청킹 파이프라인 설계 및 벡터 DB 검색 정확도 튜닝]</span></p>
+            <p><strong>• 주요 성과:</strong> <span class="placeholder-highlight">[학술 동아리 성과발표회 최우수 프로젝트 선정]</span></p>
+          </div>
+          <div class="project-techs">
+            <span class="tech-chip">Python</span>
+            <span class="tech-chip">LangChain</span>
+            <span class="tech-chip">OpenAI API</span>
+            <span class="tech-chip">Streamlit</span>
+          </div>
+          <div class="project-links">
+            <button class="project-link-btn primary" onclick="openModal('proj4')">🔍 상세 내용 보기</button>
+            <a href="#" class="project-link-btn"><span class="placeholder-highlight">[GitHub 링크]</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 수상 경력 및 자격증 섹션 -->
+  <section id="experience">
+    <div class="section-header">
+      <span class="section-tag">AWARDS & CERTIFICATIONS</span>
+      <h2 class="section-title">수상 내역 · 자격증 · 대외활동</h2>
+      <p class="section-desc">대학 생활 동안 쌓아온 도전과 성취의 기록입니다.</p>
+    </div>
+
+    <div class="timeline-box">
+      <div class="timeline-item">
+        <div class="timeline-date"><span class="placeholder-highlight">[2026.06]</span></div>
+        <div class="timeline-content">
+          <h4>🏆 <span class="placeholder-highlight">[OO대학교 공과대학 캡스톤 디자인 경진대회 우수상]</span></h4>
+          <p><span class="placeholder-highlight">[주최 기관명 · 프로젝트 핵심 기여 내용 한 줄 요약]</span></p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date"><span class="placeholder-highlight">[2025.11]</span></div>
+        <div class="timeline-content">
+          <h4>🎖️ <span class="placeholder-highlight">[정보처리기사 자격증 취득]</span></h4>
+          <p>한국산업인력공단 국가기술자격 취득 (소프트웨어 설계 및 데이터베이스 구축 역량 검증)</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date"><span class="placeholder-highlight">[2025.03 ~ 2025.12]</span></div>
+        <div class="timeline-content">
+          <h4>💻 <span class="placeholder-highlight">[교내 IT 개발 동아리 'OOOO' 학술부장 활동]</span></h4>
+          <p>신입 부원 대상 웹 개발 기초 스터디 운영 및 정기 해커톤 기획·진행</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date"><span class="placeholder-highlight">[2025.08]</span></div>
+        <div class="timeline-content">
+          <h4>📜 <span class="placeholder-highlight">[SQLD (SQL 개발자) / 토익 OOO점]</span></h4>
+          <p><span class="placeholder-highlight">[어학 성적 또는 추가 자격증 사항을 입력해 주세요]</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 연락처 섹션 -->
+  <section id="contact">
+    <div class="contact-card">
+      <h2>함께 일할 기회를 기다립니다! 💛</h2>
+      <p>
+        새로운 기술을 배우고 팀과 함께 문제를 해결할 때 가장 즐겁습니다.<br>
+        포트폴리오에 대해 궁금한 점이 있으시면 언제든 편하게 연락해 주세요.
+      </p>
+      <div class="contact-grid">
+        <a href="mailto:example@email.com" class="contact-item">
+          📧 <span class="placeholder-highlight">[honggildong@email.com]</span>
+        </a>
+        <div class="contact-item">
+          📱 <span class="placeholder-highlight">[010-0000-0000]</span>
+        </div>
+        <a href="#" target="_blank" class="contact-item">
+          🐙 <span class="placeholder-highlight">[github.com/honggildong]</span>
+        </a>
+        <a href="#" target="_blank" class="contact-item">
+          📝 <span class="placeholder-highlight">[기술 블로그 또는 노션 링크]</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 홍길동 (Hong Gil-dong). Designed with Kakao Friends Mood 🦁🍑🐰
+  </footer>
+
+  <!-- 프로젝트 상세 모달 -->
+  <div id="projectModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // 카테고리 필터 기능
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+        projectCards.forEach(card => {
+          const categories = card.getAttribute('data-category');
+          if (filter === 'all' || categories.includes(filter)) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // 프로젝트 상세 모달 데이터
+    const projectDetailsData = {
+      proj1: {
+        badge: '🦁 캡스톤 디자인 · AI',
+        title: '[캠퍼스 스마트 셔틀버스 혼잡도 예측 및 알림 서비스]',
+        background: '매일 아침 정류장에 긴 줄이 형성되어 지각하는 학우들이 많다는 문제점에서 출발했습니다.',
+        role: '[팀장으로서 전체 아키텍처를 설계하고, Python FastAPI 기반 백엔드 서버와 요일·시간대별 탑승 인원 예측 모델을 구현했습니다.]',
+        trouble: '실시간 위치 데이터 수신 지연 문제를 WebSocket 기반 경량 통신 구조로 개선하여 응답 지연을 1.5초 이내로 줄였습니다.',
+        result: '[교내 캡스톤 경진대회 우수상 수상 및 350명 이상 실사용자 피드백 확보]'
+      },
+      proj2: {
+        badge: '🍑 교내 해커톤 · 웹 서비스',
+        title: '[대학생 팀플 일정 조율 & 역할 분담 매니저]',
+        background: '단톡방에서 각자 가능한 시간을 일일이 물어보는 비효율을 줄이기 위해 기획했습니다.',
+        role: '[프론트엔드 개발을 맡아 마우스 드래그로 가능한 시간대를 직관적으로 칠할 수 있는 타임테이블 UI를 구현했습니다.]',
+        trouble: '모바일 터치 환경에서 드래그 이벤트가 끊기는 이슈를 Pointer Events API로 통합 처리하여 해결했습니다.',
+        result: '[무박 2일 교내 해커톤 대상 수상]'
+      },
+      proj3: {
+        badge: '🐰 전공 심화 · 풀스택',
+        title: '[자취생을 위한 식재료 유통기한 관리 및 레시피 추천 앱]',
+        background: '냉장고 속 식재료를 잊어버려 버리게 되는 자취생들의 고충을 해결하고자 개발했습니다.',
+        role: '[Spring Boot REST API 서버와 영수증 텍스트 추출 후 자동 카테고리 분류 알고리즘을 개발했습니다.]',
+        trouble: '영수증 품목명이 줄임말로 표기되는 문제를 교내 자취생 데이터 기반 사전을 구축해 인식률을 88%까지 높였습니다.',
+        result: '[전공 프로젝트 최종 평가 A+ 달성]'
+      },
+      proj4: {
+        badge: '🦆 동아리 프로젝트 · AI',
+        title: '[강의 녹음 및 PDF 기반 맞춤형 시험 족보 생성 AI 챗봇]',
+        background: '방대한 전공 강의 슬라이드에서 핵심 개념을 빠르게 복습할 수 있도록 돕기 위해 제작했습니다.',
+        role: '[PDF 텍스트 및 표 구조 파싱 파이프라인을 구축하고, 출처 페이지 번호를 함께 제시하는 RAG 프롬프트를 설계했습니다.]',
+        trouble: 'LLM의 환각(Hallucination) 현상을 줄이기 위해 강의 원문 외 답변 제한 가드레일을 적용했습니다.',
+        result: '[학술 동아리 최우수 프로젝트 선정]'
+      }
+    };
+
+    function openModal(projKey) {
+      const data = projectDetailsData[projKey];
+      const modalContent = document.getElementById('modalContent');
+      modalContent.innerHTML = `
+        <span class="section-tag" style="margin-bottom: 12px;">${data.badge}</span>
+        <h3 style="font-size: 1.45rem; font-weight: 800; color: #3C1E1E; margin-bottom: 18px;">${data.title}</h3>
+        <div style="display: flex; flex-direction: column; gap: 14px; font-size: 0.96rem; color: #333;">
+          <div style="background: #FFFDF5; padding: 14px; border-radius: 14px; border: 1.5px solid #F0E6C8;">
+            <strong style="color: #3C1E1E;">📌 기획 배경</strong>
+            <p style="margin-top: 4px;">${data.background}</p>
+          </div>
+          <div style="background: #FFFDF5; padding: 14px; border-radius: 14px; border: 1.5px solid #F0E6C8;">
+            <strong style="color: #3C1E1E;">🛠️ 본인 담당 역할</strong>
+            <p style="margin-top: 4px;">${data.role}</p>
+          </div>
+          <div style="background: #FFFDF5; padding: 14px; border-radius: 14px; border: 1.5px solid #F0E6C8;">
+            <strong style="color: #3C1E1E;">💡 트러블슈팅 & 해결 과정</strong>
+            <p style="margin-top: 4px;">${data.trouble}</p>
+          </div>
+          <div style="background: #FFF8C2; padding: 14px; border-radius: 14px; border: 1.5px solid #3C1E1E;">
+            <strong style="color: #3C1E1E;">🏆 최종 성과</strong>
+            <p style="margin-top: 4px; font-weight: 700;">${data.result}</p>
+          </div>
+        </div>
+      `;
+      document.getElementById('projectModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('projectModal').classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(event) {
+      if (event.target.id === 'projectModal') {
+        closeModal();
+      }
+    }
+  </script>
+</body>
+</html>
